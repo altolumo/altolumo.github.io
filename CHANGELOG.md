@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- SECURITY.md, CODEOWNERS and Dependabot for GitHub Actions, matching the template (#14).
+
 - Recorded main in dev's history; releases into main now use merge commits only, so dev and main stay aligned (#11).
 
 - Landing page cut to one screen: Start with the right problem, one line, Book Discovery. Stylesheet named by content hash, checked by tests/asset-names.sh, so browsers never mix a new page with an old cached stylesheet (#8).
