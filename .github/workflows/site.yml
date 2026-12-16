@@ -20,6 +20,8 @@ jobs:
           persist-credentials: false
       - name: Custom domain file
         run: test "$(cat CNAME)" = code.altolumo.com
+      - name: Stylesheet names match their content
+        run: bash tests/asset-names.sh
       - name: Every referenced file loads (served locally)
         run: |
           python3 -m http.server 8000 --bind 127.0.0.1 > /dev/null 2>&1 &
