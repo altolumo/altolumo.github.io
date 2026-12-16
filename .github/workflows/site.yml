@@ -1,0 +1,27 @@
+# Site check for the public landing page. This repository is public, so it cannot call the shared
+# workflows in the private altolumo/ci; it has its own required check instead (ruleset "Protect code.altolumo.com").
+name: site
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Custom domain file
+        run: test "$(cat CNAME)" = code.altolumo.com
+      - name: Every referenced file loads (served locally)
+        run: |
+          python3 -m http.server 8000 --bind 127.0.0.1 > /dev/null 2>&1 &
+          for _ in 1 2 3 4 5 6 7 8 9 10; do curl -fs http://127.0.0.1:8000/ > /dev/null && break; sleep 1; done
+          bash tests/live-check.sh http://127.0.0.1:8000
