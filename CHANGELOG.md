@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Full landing page to the altolumo.com standard: header, hero with proof points, how we work, engineering, closing band and contact footer; every text colour meets WCAG 2.2 AA (#4).
+
 - Own required site check (.github/workflows/site.yml): the public repository cannot reach the private shared workflows.
 
 - Removed upgrade-insecure-requests, which broke every asset while HTTPS was pending (GitHub redirects to HTTPS once enforced); added tests/live-check.sh, run after every publish (#1).
