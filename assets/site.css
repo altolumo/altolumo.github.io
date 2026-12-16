@@ -1,0 +1,25 @@
+/* AltoLumo v10 tokens. Steel #4682B4 is decorative only here;
+   text and buttons use deep steel #1F4E79 so every text pair meets WCAG 2.2 AA (4.5:1). */
+:root{--paper:#FAF7F1;--card:#FFFFFF;--ink:#1D2536;--steel:#4682B4;--deep:#1F4E79;--txt:#3B4150;--mut:#5F584B;--line:#E2DCCE;--tint:#F2EDE3;--sans:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;--r:14px}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--paper)}
+body{font-family:var(--sans);color:var(--txt);line-height:1.7;-webkit-font-smoothing:antialiased;font-size:16.5px;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:48px 40px;max-width:620px;width:100%}
+.mark{display:block;border-radius:14px}
+.name{margin-top:20px;font-weight:800;font-size:1.15rem;letter-spacing:-.02em;color:var(--ink)}
+.lumo{color:var(--deep)}
+h1{color:var(--ink);font-size:clamp(2rem,5vw,2.8rem);font-weight:800;letter-spacing:-.022em;line-height:1.14;margin-top:10px}
+.tagline{margin-top:10px;font-size:1.08rem;font-weight:600;color:var(--deep)}
+.rule{width:56px;height:3px;background:var(--steel);border-radius:2px;margin-top:22px}
+.about{margin-top:22px;font-size:1.05rem}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-block;font-size:.95rem;font-weight:700;text-decoration:none;padding:.9rem 1.9rem;border-radius:999px;border:1px solid transparent;letter-spacing:.01em;min-height:44px;transition:background-color .18s,border-color .18s,color .18s}
+.btn-primary{background:var(--deep);color:#fff}
+.btn-primary:hover{background:var(--ink)}
+.btn-ghost{background:transparent;color:var(--deep);border-color:var(--deep)}
+.btn-ghost:hover{background:var(--tint)}
+a:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+footer{margin-top:28px;font-size:.88rem;color:var(--mut);text-align:center}
+footer a{color:var(--deep)}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+@media (max-width:480px){.card{padding:36px 24px}}
